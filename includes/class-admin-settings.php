@@ -59,6 +59,9 @@ class PATSACBR_Admin_Settings {
         if ($new_value === null || trim((string)$new_value) === '') {
             return (string)$old_value;
         }
+        if (is_string($new_value) && str_starts_with($new_value, 'p9-secret-v1:')) {
+            return $new_value;
+        }
         $sanitized = class_exists('PATSACBR_Security') ? PATSACBR_Security::sanitize_api_key($new_value) : sanitize_text_field(trim((string)$new_value));
         if ($sanitized === '') {
             add_settings_error(
@@ -69,10 +72,18 @@ class PATSACBR_Admin_Settings {
             );
             return (string)$old_value;
         }
-        return $sanitized;
+        $encrypted = PATSACBR_Secrets::encrypt($sanitized, 'patsacbr_api_key');
+        if (is_wp_error($encrypted)) {
+            add_settings_error('patsacbr_messages', 'patsacbr_key_encryption', $encrypted->get_error_message(), 'error');
+            return (string) $old_value;
+        }
+        return $encrypted;
     }
 
     public function register_settings() {
+        register_setting('patsacbr_api_settings', 'patsacbr_invoice_on_payment', array(
+            'type' => 'string', 'sanitize_callback' => static function ($value) { return in_array($value, array('no', 'pickup', 'all'), true) ? $value : 'pickup'; }
+        ));
         register_setting('patsacbr_api_settings', 'patsacbr_payment_scope', array(
             'type' => 'string', 'sanitize_callback' => array('PATSACBR_Payment_Policy', 'sanitize_scope')
         ));
@@ -328,6 +339,12 @@ class PATSACBR_Admin_Settings {
                 </th>
                 <td>
                     <?php
+                    $payment_trigger = get_option('patsacbr_invoice_on_payment', 'pickup');
+                    echo '<label>' . esc_html__('Invoice after confirmed payment', 'patsch9-accounting-bridge') . ' <select name="patsacbr_invoice_on_payment">';
+                    foreach (array('pickup' => __('Pay on pickup only', 'patsch9-accounting-bridge'), 'all' => __('All allowed payment methods', 'patsch9-accounting-bridge'), 'no' => __('Use order statuses only', 'patsch9-accounting-bridge')) as $value => $label) {
+                        echo '<option value="' . esc_attr($value) . '" ' . selected($payment_trigger, $value, false) . '>' . esc_html($label) . '</option>';
+                    }
+                    echo '</select></label><p class="description">' . esc_html__('Pickup orders use Ready for pickup and Collected. The payment trigger respects the payment-method selection and never creates a second invoice.', 'patsch9-accounting-bridge') . '</p>';
                     $selected_statuses = get_option('patsacbr_order_statuses', array('wc-completed', 'wc-processing'));
                     if (!is_array($selected_statuses)) {
                         $selected_statuses = array();
