@@ -17,7 +17,7 @@ Ausgangsstand des main-Branches dokumentiert, vorhandene Prüfungen ausgeführt 
 
 ## Gemeinsame Findings
 
-- ALL-01: HPOS-/Block-Deklarationen vervollständigt. Ein Versionsheader allein gilt nicht als Kompatibilitätsnachweis; das Produktionsprofil prüft WordPress 7.1.5/WooCommerce 11.3.1.
+- ALL-01: HPOS-/Block-Deklarationen vervollständigt; WC tested up to nach erfolgreicher Prüfung auf 11.3.1 aktualisiert. Das Produktionsprofil prüft WordPress 7.1.5/WooCommerce 11.3.1.
 - ALL-02: Syntax-/Domänentests umfassen zusätzlich PHP 8.5/8.6. Die bisherigen Mindestversionen bleiben zunächst erhalten; eine Anhebung ist eine gesondert anzukündigende inkompatible Änderung.
 - CI-01: Wöchentlicher Kompatibilitätslauf auf main, zusätzlich zu Pull Requests und manuellem Start.
 - CI-02: Releaseprüfungen installieren das tatsächlich erzeugte versionierte Paket; Veröffentlichung hängt von bestandenen Prüfungen ab.
@@ -25,12 +25,14 @@ Ausgangsstand des main-Branches dokumentiert, vorhandene Prüfungen ausgeführt 
 
 ## Sicherheit und Grenzen
 
-Die Verschlüsselung gespeicherter API-Schlüssel schützt einen isolierten Datenbankabzug. Wer Datenbank und WordPress-Salts bzw. den gesamten Host besitzt, kann die Schlüssel weiterhin entschlüsseln. Bei Salt-Wechsel müssen sie neu eingegeben werden; fehlerhafte Entschlüsselung verwendet keinen unlesbaren Wert als Schlüssel. Konstanten in wp-config.php bleiben eine unterstützte Bereitstellungsoption.
-
-Google-Routes-Schlüssel zusätzlich im Google-Projekt auf die tatsächlich benötigte API und, wo möglich, Server-IP beschränken. Quoten und Budgetbenachrichtigungen im Google-Projekt konfigurieren; eine Budgetbenachrichtigung ist keine garantierte harte Kostensperre.
-
-Historische Bestellmetadaten werden bei optionaler Datenbereinigung erhalten. Transients in einem externen Cache laufen nach ihrer bestehenden TTL aus; fremde Cache-Inhalte werden nicht pauschal gelöscht.
+Die AES-GCM-Verschlüsselung schützt einen isolierten Datenbankabzug. Mit Datenbank und WordPress-Salts bzw. Zugriff auf den gesamten Host lassen sich die Schlüssel weiterhin entschlüsseln. Bei Salt-Wechsel müssen sie neu eingegeben werden; ein Entschlüsselungsfehler verwendet keinen beschädigten Wert als API-Schlüssel. Die Konstante in wp-config.php behält Vorrang. Unklare POST-Transportfehler werden weiterhin manuell geprüft, damit keine doppelten Rechnungen entstehen.
 
 ## Prüfnachweis
 
-Lokale Syntax-/Fach-/DOM-/Paketprüfungen und GitHub-Integrationsprüfungen werden getrennt dokumentiert. Der vollständige Abschlussnachweis folgt nach den CI-Läufen des finalen Commits. Noch laufende oder fehlende Prüfungen gelten nicht als bestanden.
+- Native PHP-Syntax-/Fachprüfungen PHP 8.2–8.6, frischer gettext-Abgleich und strikter Plugin Check bestanden.
+- Echte WordPress-/MariaDB-Tests prüfen Zahlungstrigger, Zahlungsartenfilter, Queue-Deduplizierung, verschlüsselte Speicherung, HTTP 429 ohne Worker-Wartezeit und Stornierung während eines API-Schreibzugriffs.
+- Gemeinsamer Test aller vier Plugins in CPT und HPOS: Pflichtbestätigung, Abholtermin, Zahlung vor Ort, genau ein Rechnungsvorgang, Mietkaution, Teilrückzahlung, Bestellschluss und Stornierung. Externe Rechnungs-/Mailzugriffe sind kontrolliert abgefangen.
+
+Die [vollständige Kompatibilitätsmatrix](https://github.com/patsch9/patsch9-accounting-bridge/actions/runs/46616152495) umfasst zwölf erfolgreiche native Integrationsjobs: sechs Profile jeweils in CPT und HPOS. Profile: deklariertes Minimum, Produktion (WP 7.1.5/WC 11.3.1/PHP 8.4), PHP 8.5, PHP 8.6, Latest sowie WP 7.2-RC3. Versionsstände stehen im jeweiligen Jobprotokoll. Pull Requests verwenden anschließend das kleinere verpflichtende Produktionsprofil; die vollständige Matrix läuft wöchentlich und manuell.
+
+Die finalen PR-Prüfungen sind im Checks-Bereich des Pull Requests nachvollziehbar. Kein Release-Tag, WordPress.org-Upload oder produktiver Shoptest wurde ausgeführt. Releaseworkflows sind so verknüpft, dass das tatsächlich versionierte Paket vor Veröffentlichung installiert, in CPT/HPOS geprüft und dem strikten Plugin Check unterzogen wird.
