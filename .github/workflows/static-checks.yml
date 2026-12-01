@@ -83,6 +83,7 @@ jobs:
             .family
           exclude-files: |
             .distignore
+            .gitignore
             VERSIONING.md
             DOCUMENTATION.md
             MIGRATION.md

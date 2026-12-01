@@ -42,6 +42,7 @@ for hpos in "${stores[@]}"; do
   # Use an independently extracted installable package for Plugin Check as well.
   wp_site plugin install plugin-check --activate --quiet
   wp_site plugin check patsch9-accounting-bridge --format=strict-json --require="$site_dir/wp-content/plugins/plugin-check/cli.php" > "$site_dir/plugin-check.json" 2>&1 || { cat "$site_dir/plugin-check.json"; exit 1; }
+  cat "$site_dir/plugin-check.json"
   python3 "$source_dir/tests/check-plugin-check.py" "$site_dir/plugin-check.json" 0
   wp_site plugin deactivate patsch9-accounting-bridge
   rm -rf "$site_dir"

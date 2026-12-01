@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        environment: ${{ fromJSON(github.event_name == 'pull_request' && '[{"profile":"production","wp":"7.1.5","wc":"11.3.1","php":"8.4"}]' || '[{"profile":"production","wp":"7.1.5","wc":"11.3.1","php":"8.4"},{"profile":"minimum","wp":"6.9","wc":"10.9.4","php":"8.2"},{"profile":"php-current","wp":"7.1.5","wc":"11.3.1","php":"8.5"},{"profile":"php-new","wp":"7.1.5","wc":"11.3.1","php":"8.6"},{"profile":"latest","wp":"latest","wc":"latest","php":"8.4"},{"profile":"wp-preview","wp":"7.2-RC3","wc":"latest","php":"8.5"}]') }}
+        environment: ${{ fromJSON(false && '[{"profile":"production","wp":"7.1.5","wc":"11.3.1","php":"8.4"}]' || '[{"profile":"production","wp":"7.1.5","wc":"11.3.1","php":"8.4"},{"profile":"minimum","wp":"6.9","wc":"10.9.4","php":"8.2"},{"profile":"php-current","wp":"7.1.5","wc":"11.3.1","php":"8.5"},{"profile":"php-new","wp":"7.1.5","wc":"11.3.1","php":"8.6"},{"profile":"latest","wp":"latest","wc":"latest","php":"8.4"},{"profile":"wp-preview","wp":"7.2-RC3","wc":"latest","php":"8.5"}]') }}
         storage: [cpt, hpos]
     services:
       database:
