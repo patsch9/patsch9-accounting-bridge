@@ -36,19 +36,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: patsch9/patsch9-rental-engine
-          ref: ${{ github.event_name == 'schedule' && 'main' || '152178285c99a55a8f7ff0d8f4eca1daadb862ba' }}
+          ref: ${{ github.event_name == 'schedule' && 'main' || '385aa333d53057b3528ac4247d78a4acf3b89618' }}
           path: .family/patsch9-rental-engine
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: patsch9/patsch9-foodsettings
-          ref: ${{ github.event_name == 'schedule' && 'main' || 'b94c5cc39d9b424ccbe13222a92a10fed8e4fb1f' }}
+          ref: ${{ github.event_name == 'schedule' && 'main' || '76705ec6cc1d518f44be684353fe0d38369e246e' }}
           path: .family/patsch9-foodsettings
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: patsch9/patsch9-orderdate
-          ref: ${{ github.event_name == 'schedule' && 'main' || '8aaa75e214bff3c8781e73eab0206e89a4125531' }}
+          ref: ${{ github.event_name == 'schedule' && 'main' || 'aad95abfc0bf5a75411a5237102608e69641e44f' }}
           path: .family/patsch9-orderdate
           persist-credentials: false
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
@@ -57,6 +57,15 @@ jobs:
           extensions: mysqli, mbstring, openssl
           tools: wp-cli:2.12.0
           coverage: none
+      - name: Verify pinned WP-CLI (checksum-verified fallback)
+        run: bash tools/ensure-wp-cli.sh
+      - name: Exercise missing-tool fallback against the pinned release
+        if: matrix.storage == 'cpt'
+        run: |
+          shim_dir="$(mktemp -d "$RUNNER_TEMP/p9-missing-cli.XXXXXX")"
+          printf '#!/usr/bin/env bash\nexit 127\n' > "$shim_dir/wp"
+          chmod +x "$shim_dir/wp"
+          PATH="$shim_dir:$PATH" bash tools/ensure-wp-cli.sh
       - name: Shared checkout, payment, invoice and reservation regressions
         env:
           P9_RUN_INTEGRATION_TESTS: '1'
