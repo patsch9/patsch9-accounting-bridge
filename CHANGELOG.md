@@ -1,5 +1,11 @@
 # Änderungsverlauf
 
+## 2026.12.1 – vorbereitet am 2026-12-01
+
+- Konfigurierbarer Rechnungstrigger nach bestätigter Zahlung vor Ort mit Zahlungsartenprüfung und Duplikatschutz.
+- API-Schlüssel verschlüsselt, Rate-Limit-Wiederholungen in der Queue geplant und Bestellstatus nach API-Schreibzugriff frisch gelesen.
+- PHP-Testmatrix und reproduzierbare Kompatibilitätsprofile erweitert; Releases müssen das gebaute Paket mit CPT und HPOS prüfen.
+
 Alle stabilen Releases ab Oktober 2026 verwenden das in [VERSIONING.md](VERSIONING.md) dokumentierte Schema `YYYY.M.PATCH`.
 
 ## 2026.11.1 – 2026-11-03

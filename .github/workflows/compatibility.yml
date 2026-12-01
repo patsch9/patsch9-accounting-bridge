@@ -1,0 +1,52 @@
+name: Compatibility
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '21 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: compatibility-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  integration:
+    name: ${{ matrix.environment.profile }} / ${{ matrix.storage }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: ${{ fromJSON(github.event_name == 'pull_request' && '[{"profile":"production","wp":"7.1.5","wc":"11.3.1","php":"8.4"}]' || '[{"profile":"production","wp":"7.1.5","wc":"11.3.1","php":"8.4"},{"profile":"minimum","wp":"6.9","wc":"10.9.4","php":"8.2"},{"profile":"php-current","wp":"7.1.5","wc":"11.3.1","php":"8.5"},{"profile":"php-new","wp":"7.1.5","wc":"11.3.1","php":"8.6"},{"profile":"latest","wp":"latest","wc":"latest","php":"8.4"},{"profile":"wp-preview","wp":"7.2-RC3","wc":"latest","php":"8.5"}]') }}
+        storage: [cpt, hpos]
+    services:
+      database:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: wordpress
+          MARIADB_DATABASE: wordpress
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: ${{ matrix.environment.php }}
+          extensions: mysqli, mbstring, openssl
+          tools: wp-cli:2.12.0
+          coverage: none
+      - name: Build and verify installable package
+        env:
+          P9_RUN_INTEGRATION_TESTS: '1'
+          P9_WP_VERSION: ${{ matrix.environment.wp }}
+          P9_WC_VERSION: ${{ matrix.environment.wc }}
+          P9_STORAGE: ${{ matrix.storage }}
+        run: |
+          mkdir -p .compatibility/patsch9-accounting-bridge
+          rsync -a --exclude-from=.distignore --exclude=/.compatibility/ ./ .compatibility/patsch9-accounting-bridge/
+          bash tools/ci-integration.sh ".compatibility/patsch9-accounting-bridge"
