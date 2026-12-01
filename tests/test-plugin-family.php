@@ -55,6 +55,7 @@ try {
     $assert( (bool) WC()->cart->add_to_cart( $food->get_id() ), 'A food product with checkout pickup rules enters the shared cart.' );
     $assert( Checkout::cart_data()['requires_ack'], 'Food confirmation remains required alongside pickup extension data.' );
     $order = wc_create_order();
+    $order->set_currency( 'EUR' );
     $order->set_payment_method( 'p9od_pay_on_pickup' );
     $food_item_id = $order->add_product( $food );
     $order->calculate_totals();

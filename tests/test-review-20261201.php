@@ -48,6 +48,7 @@ try {
     $check( is_wp_error( $result ) && 120 === $result->get_error_data()['retry_after'], '429 carries Retry-After to the queue.' );
     $check( 1 === $calls && microtime( true ) - $started < 5, '429 returns without blocking retries.' );
 
+    $order->set_currency( 'EUR' );
     $order->set_payment_method( 'p9od_pay_on_pickup' );
     $order->set_status( 'on-hold' );
     $order->set_date_paid( time() );
