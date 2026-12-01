@@ -81,7 +81,7 @@ try {
     update_option( 'patsacbr_api_key', 'test-only-key' );
     $created = PATSACBR_Queue_Handler::process_order_action( $order->get_id(), 'create_invoice' );
     remove_filter( 'pre_http_request', $cancel_during_post, 10 );
-    $check( ! is_wp_error( $created ), 'Invoice creation with concurrent cancellation completes locally.' );
+    $check( ! is_wp_error( $created ), 'Invoice creation with concurrent cancellation completes locally.' . ( is_wp_error( $created ) ? ' ' . $created->get_error_code() . ': ' . $created->get_error_message() : '' ) );
     $credits = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE order_id=%d AND action='void_invoice' AND status='pending'", $table, $order->get_id() ) );
     $check( 1 === $credits, 'Fresh post-request status queues a compensating credit for concurrent cancellation.' );
 } finally {

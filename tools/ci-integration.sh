@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 # Disposable native WordPress + MariaDB fixture; also verifies built release packages.
 set -euo pipefail
-if [[ "${CI:-}" != true || "${P9_RUN_INTEGRATION_  PATSACBR_RUN_UPGRADE_TESTS=1 wp_site eval-file "$source_dir/tests/test-upgrade-locks.php"
-  PATSACBR_RUN_UPGRADE_TESTS=1 wp_site eval-file "$source_dir/tests/test-review-20261201.php":-}" != 1 ]]; then
-  echo 'Only run in a disposable CI database with P9_RUN_INTEGRATION_  PATSACBR_RUN_UPGRADE_TESTS=1 wp_site eval-file "$source_dir/tests/test-upgrade-locks.php"
-  PATSACBR_RUN_UPGRADE_TESTS=1 wp_site eval-file "$source_dir/tests/test-review-20261201.php"=1.' >&2
+if [[ "${CI:-}" != true || "${P9_RUN_INTEGRATION_TESTS:-}" != 1 ]]; then
+  echo 'Only run in a disposable CI database with P9_RUN_INTEGRATION_TESTS=1.' >&2
   exit 1
 fi
 plugin_dir="${1:?Pass the plugin directory to install}"
