@@ -36,19 +36,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: patsch9/patsch9-rental-engine
-          ref: ${{ github.event_name == 'schedule' && 'main' || '385aa333d53057b3528ac4247d78a4acf3b89618' }}
+          ref: ${{ github.event_name == 'schedule' && 'main' || 'e44eaa84694dd68c979e2e34d5a2c4b015c07ea5' }}
           path: .family/patsch9-rental-engine
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: patsch9/patsch9-foodsettings
-          ref: ${{ github.event_name == 'schedule' && 'main' || '76705ec6cc1d518f44be684353fe0d38369e246e' }}
+          ref: ${{ github.event_name == 'schedule' && 'main' || 'dab741fb8024b2bd156c8b16e0c7ccde665b56c3' }}
           path: .family/patsch9-foodsettings
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: patsch9/patsch9-orderdate
-          ref: ${{ github.event_name == 'schedule' && 'main' || 'aad95abfc0bf5a75411a5237102608e69641e44f' }}
+          ref: ${{ github.event_name == 'schedule' && 'main' || 'c987445278039e202d0a88fa36933f464bc0f179' }}
           path: .family/patsch9-orderdate
           persist-credentials: false
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
