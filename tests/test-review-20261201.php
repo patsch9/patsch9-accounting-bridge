@@ -34,7 +34,7 @@ try {
     $check( '' === PATSACBR_Secrets::read( 'patsacbr_review_wrong_option' ), 'Ciphertext copied to another option fails authentication.' );
 
     $client = new PATSACBR_API_Client();
-    ( new ReflectionProperty( $client, 'api_key' ) )->setValue( $client, 'test-only-key' );
+    ( new ReflectionProperty( $client, 'api_key' ) )->setValue( $client, 'review-test-token-1234567890' );
     $request = new ReflectionMethod( $client, 'request' );
     $calls = 0;
     $rate_limit = static function () use ( &$calls ) {
@@ -78,7 +78,7 @@ try {
     };
     add_filter( 'pre_http_request', $cancel_during_post, 10, 3 );
     // Test key is never transmitted: every HTTP request is intercepted above.
-    update_option( 'patsacbr_api_key', 'test-only-key' );
+    update_option( 'patsacbr_api_key', 'review-test-token-1234567890' );
     $created = PATSACBR_Queue_Handler::process_order_action( $order->get_id(), 'create_invoice' );
     remove_filter( 'pre_http_request', $cancel_during_post, 10 );
     $check( ! is_wp_error( $created ), 'Invoice creation with concurrent cancellation completes locally.' . ( is_wp_error( $created ) ? ' ' . $created->get_error_code() . ': ' . $created->get_error_message() : '' ) );
