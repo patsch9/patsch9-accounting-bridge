@@ -338,7 +338,7 @@ class PATSACBR_Queue_Handler {
             if ('draft_invoice_cannot_be_credited' === $result->get_error_code()) {
                 $order->add_order_note($result->get_error_message());
             }
-            $this->mark_as_failed($item, $result->get_error_message(), $retryable, ($ambiguous || $manual_check));
+            $this->mark_as_failed($item, $result->get_error_message(), $retryable, ($ambiguous || $manual_check), is_array($data) ? absint($data['retry_after'] ?? 0) : 0);
             return $result;
         }
 
@@ -355,6 +355,10 @@ class PATSACBR_Queue_Handler {
             // was in flight. A concurrent cancellation must not leave a finalized
             // invoice behind without a compensating credit note.
             $fresh_order = wc_get_order($order->get_id());
+            if ($fresh_order) {
+                $fresh_order->get_data_store()->read($fresh_order);
+                $fresh_order->read_meta_data(true);
+            }
             if ($fresh_order && $fresh_order->has_status(array('cancelled', 'refunded', 'failed', 'trash'))) {
                 if ($fresh_order->get_meta('_patsacbr_lexware_invoice_id') && 'yes' !== $fresh_order->get_meta('_patsacbr_lexware_invoice_voided')) {
                     self::add_to_queue($fresh_order->get_id(), 'void_invoice');
@@ -513,7 +517,7 @@ class PATSACBR_Queue_Handler {
         );
     }
 
-    private function mark_as_failed($item, $error_message, $retryable, $ambiguous = false) {
+    private function mark_as_failed($item, $error_message, $retryable, $ambiguous = false, $retry_after = 0) {
         global $wpdb;
         $table = $wpdb->prefix . 'patsacbr_queue';
         $max_attempts = 1 + max(0, min(10, absint(get_option('patsacbr_retry_attempts', 3))));
@@ -528,7 +532,7 @@ class PATSACBR_Queue_Handler {
         }
         $next = null;
         if ($retry) {
-            $delay = min(HOUR_IN_SECONDS, 30 * (2 ** max(0, $attempts - 1)));
+            $delay = max(min(DAY_IN_SECONDS, absint($retry_after)), min(HOUR_IN_SECONDS, 30 * (2 ** max(0, $attempts - 1))));
             $next = wp_date('Y-m-d H:i:s', time() + $delay, wp_timezone());
         }
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin-owned transactional queue state must be read/written fresh for deduplication and atomic worker claiming; WordPress provides no CRUD API for this table.

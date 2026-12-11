@@ -11,6 +11,16 @@ concurrency:
 
 jobs:
   build:
+    services:
+      database:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: wordpress
+          MARIADB_DATABASE: wordpress
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s --health-timeout=5s --health-retries=10
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -57,7 +67,11 @@ jobs:
         with:
           php-version: '8.4'
           coverage: none
-          tools: none
+          tools: wp-cli:2.12.0
+          extensions: mysqli, mbstring, openssl
+
+      - name: Verify pinned WP-CLI (checksum-verified fallback)
+        run: bash tools/ensure-wp-cli.sh
 
       - name: Build installable package
         shell: bash
@@ -169,6 +183,14 @@ jobs:
         with:
           build-dir: .release-build/patsch9-accounting-bridge
           strict: true
+
+      - name: Integration and Plugin Check of the exact versioned release package
+        env:
+          P9_RUN_INTEGRATION_TESTS: '1'
+          P9_WP_VERSION: '7.1.5'
+          P9_WC_VERSION: '11.3.1'
+          P9_STORAGE: both
+        run: bash tools/ci-integration.sh "$PWD/.release-build/patsch9-accounting-bridge"
 
       - name: Store release assets
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

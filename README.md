@@ -2,6 +2,12 @@
 
 Patsch9 Accounting Bridge verbindet WooCommerce mit der Lexware Office Public API und unterstützt die Erstellung und Verwaltung von Rechnungen und Gutschriften aus WooCommerce-Bestellungen.
 
+## Stabilitätsupdate 2026.12.1
+
+Bestätigter Zahlungseingang kann Rechnungen unabhängig vom Erreichen eines konfigurierten Bestellstatus auslösen. In der API-Konfiguration gibt es dafür „Rechnung nach bestätigter Zahlung“: nur Zahlung vor Ort (Standard), alle erlaubten Zahlungsarten oder deaktiviert. Zahlungsartenfilter und Duplikatschutz gelten weiterhin. Gespeicherte API-Schlüssel werden verschlüsselt migriert; bei geänderten WordPress-Salts müssen sie neu eingegeben werden.
+
+Umsetzung, Tests und Grenzen: [Review-Nachweis](REVIEW-IMPLEMENTATION-2026-12-01.md). Version 2026.12.1 ist vorbereitet und wird erst durch einen Release-Tag veröffentlicht.
+
 ## Funktionsumfang
 
 - Automatische oder manuelle Rechnungserstellung aus WooCommerce-Bestellungen.
@@ -129,7 +135,7 @@ GPL-2.0-or-later. Siehe [LICENSE](LICENSE).
 
 ## Belegerstellung nach Zahlungsart (2026.11.1)
 
-Unter **WooCommerce → Accounting Bridge → API-Konfiguration** lässt sich die Belegerstellung auf bestimmte Zahlungsarten begrenzen. „Alle Zahlungsarten“ erhält das bisherige Verhalten und schließt später installierte Zahlungsarten ein. „Nur ausgewählte Zahlungsarten“ erstellt ausschließlich für die angekreuzten Gateway-IDs neue Rechnungen; eine leere Auswahl erlaubt keine. Die vorhandene Auswahl der auslösenden Bestellstatus gilt zusätzlich.
+Unter **WooCommerce → Accounting Bridge → API-Konfiguration** lässt sich die Belegerstellung auf bestimmte Zahlungsarten begrenzen. „Alle Zahlungsarten“ erhält das bisherige Verhalten und schließt später installierte Zahlungsarten ein. „Nur ausgewählte Zahlungsarten“ erstellt ausschließlich für die angekreuzten Gateway-IDs neue Rechnungen; eine leere Auswahl erlaubt keine. Die Auswahl auslösender Bestellstatus bleibt bestehen. Der zusätzliche Zahlungseingangs-Trigger kann unabhängig davon aktiviert werden.
 
 Die Auswahl gilt für automatische, manuelle und Sammelaktionen sowie bereits wartende Aufträge. Auch vor einer Rechnungsaktualisierung wird geprüft, bevor ein alter Beleg gutgeschrieben werden könnte. Vorhandene Belege und deren Gutschriften bleiben erhalten bzw. bedienbar. Ausgeschlossene Warteschlangenaufträge enden ohne Wiederholung mit einem verständlichen Fehler. Nach einer späteren Freigabe kann die Erstellung manuell erneut gestartet werden.
 

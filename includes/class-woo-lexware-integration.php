@@ -31,6 +31,7 @@ class PATSACBR_WooCommerce_Integration {
             $clean_status = str_replace('wc-', '', $status);
             add_action('woocommerce_order_status_' . $clean_status, array($this, 'handle_order_completed'), 10, 2);
         }
+        add_action('woocommerce_payment_complete', array($this, 'handle_payment_complete'), 20);
         add_action('woocommerce_order_status_cancelled', array($this, 'handle_order_cancelled'), 10, 2);
         add_action('woocommerce_order_status_refunded', array($this, 'handle_order_refunded'), 10, 2);
         // ACHTUNG: Automatisches Update deaktiviert
@@ -64,6 +65,23 @@ class PATSACBR_WooCommerce_Integration {
             return;
         }
         PATSACBR_Queue_Handler::add_to_queue($order_id, 'create_invoice');
+    }
+
+    public function handle_payment_complete($order_id) {
+        $scope = get_option('patsacbr_invoice_on_payment', 'pickup');
+        $order = wc_get_order($order_id);
+        if (!$order || 'no' === $scope || !in_array($scope, array('pickup', 'all'), true)) {
+            return;
+        }
+        if ('pickup' === $scope && 'p9od_pay_on_pickup' !== $order->get_payment_method()) {
+            return;
+        }
+        if ((float) $order->get_total() > 0 && !$order->get_date_paid()) {
+            return;
+        }
+        if (PATSACBR_Payment_Policy::allows($order)) {
+            $this->handle_order_completed($order_id, $order);
+        }
     }
 
     public function handle_order_cancelled($order_id, $order = null) {
