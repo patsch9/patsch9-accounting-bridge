@@ -66,6 +66,7 @@ jobs:
         uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1
         with:
           strict: true
+          repo-token: '' # Checks and annotations only; no PR write permission.
           exclude-directories: |
             .github
             tests
@@ -83,32 +84,35 @@ jobs:
   migration-and-locks:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    services:
+      database:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: wordpress
+          MARIADB_DATABASE: wordpress
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s --health-timeout=5s --health-retries=10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
-          node-version: '24'
-      - name: Cache npm downloads
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: ~/.npm
-          key: npm-${{ runner.os }}-wp-env-11.16.0
-      - name: Install pinned WordPress test harness
-        run: npm -g --no-fund --prefer-offline install @wordpress/env@11.16.0
-      - name: Configure disposable test environment
+          php-version: '8.4'
+          extensions: mysqli, mbstring, openssl
+          tools: wp-cli:2.12.0
+          coverage: none
+      - name: Verify pinned WP-CLI (checksum-verified fallback)
+        run: bash tools/ensure-wp-cli.sh
+      - name: Build and verify installable package
+        env:
+          P9_RUN_INTEGRATION_TESTS: '1'
+          P9_WP_VERSION: '7.2'
+          P9_WC_VERSION: '11.3.2'
+          P9_STORAGE: both
         run: |
-          cat > .wp-env.json <<EOF
-          {"core": "https://wordpress.org/wordpress-7.1.5.zip",
-            "phpVersion": "8.4", "testsEnvironment": false, "mappings": {"wp-content/plugins/patsch9-accounting-bridge": "$PWD"}}
-          EOF
-          wp-env start
-          wp-env run cli wp plugin install woocommerce --version=11.3.1 --activate
-          wp-env run cli wp plugin activate patsch9-accounting-bridge
-      - name: Migration and order locks against a real database
-        run: wp-env run cli env PATSACBR_RUN_UPGRADE_TESTS=1 wp eval-file wp-content/plugins/patsch9-accounting-bridge/tests/test-upgrade-locks.php
-
-
-      - name: December review regressions
-        run: wp-env run cli env PATSACBR_RUN_UPGRADE_TESTS=1 wp eval-file wp-content/plugins/patsch9-accounting-bridge/tests/test-review-20261201.php
+          mkdir -p .compatibility/patsch9-accounting-bridge
+          rsync -a --exclude-from=.distignore --exclude=/.compatibility/ ./ .compatibility/patsch9-accounting-bridge/
+          bash tools/ci-integration.sh ".compatibility/patsch9-accounting-bridge"

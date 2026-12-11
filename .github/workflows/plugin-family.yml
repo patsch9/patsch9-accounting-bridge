@@ -69,8 +69,8 @@ jobs:
       - name: Shared checkout, payment, invoice and reservation regressions
         env:
           P9_RUN_INTEGRATION_TESTS: '1'
-          P9_WP_VERSION: '7.1.5'
-          P9_WC_VERSION: '11.3.1'
+          P9_WP_VERSION: '7.2'
+          P9_WC_VERSION: '11.3.2'
           P9_STORAGE: ${{ matrix.storage }}
           P9_FAMILY_ROOT: ${{ github.workspace }}/.family
         run: |
