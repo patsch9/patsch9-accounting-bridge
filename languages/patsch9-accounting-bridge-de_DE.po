@@ -1,18 +1,19 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: Patsch9 Accounting Bridge for WooCommerce 2026.11.1-beta1\n"
+"Project-Id-Version: Patsch9 Accounting Bridge for WooCommerce 2026.12.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/patsch9-accounting-bridge\n"
+"POT-Creation-Date: 2026-10-11T12:50:33+00:00\n"
+"PO-Revision-Date: 2026-10-11 12:55+0000\n"
 "Last-Translator: Patsch9 contributors\n"
 "Language-Team: German\n"
+"Language: de_DE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-11T12:50:33+00:00\n"
-"PO-Revision-Date: 2026-10-11 12:55+0000\n"
-"Language: de_DE\n"
-"X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: patsch9-accounting-bridge\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: patsch9-accounting-bridge\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
 #: patsch9-accounting-bridge.php
@@ -39,8 +40,7 @@ msgstr "Patrick Schmidt"
 msgid "https://github.com/patsch9"
 msgstr "https://github.com/patsch9"
 
-#: includes/class-admin-settings.php:45
-#: includes/class-admin-settings.php:46
+#: includes/class-admin-settings.php:45 includes/class-admin-settings.php:46
 msgid "Accounting Bridge"
 msgstr "Accounting Bridge"
 
@@ -52,9 +52,7 @@ msgstr "Der Lexware API-Key hat ein ungültiges Format. Der bisherige Key wurde 
 msgid "Settings saved"
 msgstr "Einstellungen gespeichert"
 
-#: includes/class-admin-settings.php:227
-#: patsch9-accounting-bridge.php:437
-#: patsch9-accounting-bridge.php:450
+#: includes/class-admin-settings.php:227 patsch9-accounting-bridge.php:437 patsch9-accounting-bridge.php:450
 msgid "Patsch9 Accounting Bridge"
 msgstr "Patsch9 Accounting Bridge"
 
@@ -130,17 +128,11 @@ msgstr "Anzahl der automatischen Wiederholungsversuche bei API-Fehlern"
 msgid "Invoice title"
 msgstr "Rechnungstitel"
 
-#: includes/class-admin-settings.php:369
-#: includes/class-customer-area.php:50
-#: includes/class-customer-area.php:69
-#: includes/class-customer-area.php:82
-#: includes/class-lexware-api-client.php:390
-#: patsch9-accounting-bridge.php:393
+#: includes/class-admin-settings.php:369 includes/class-customer-area.php:50 includes/class-customer-area.php:69 includes/class-customer-area.php:82 includes/class-lexware-api-client.php:390 patsch9-accounting-bridge.php:393
 msgid "Invoice"
 msgstr "Rechnung"
 
-#: includes/class-admin-settings.php:371
-#: includes/class-admin-settings.php:381
+#: includes/class-admin-settings.php:371 includes/class-admin-settings.php:381
 msgid "Placeholders:"
 msgstr "Platzhalter:"
 
@@ -148,8 +140,7 @@ msgstr "Platzhalter:"
 msgid "Introduction"
 msgstr "Einleitungstext"
 
-#: includes/class-admin-settings.php:380
-#: patsch9-accounting-bridge.php:394
+#: includes/class-admin-settings.php:380 patsch9-accounting-bridge.php:394
 msgid "Thank you for your order [order_number] dated [order_date]."
 msgstr "Vielen Dank für Ihre Bestellung [order_number] vom [order_date]."
 
@@ -157,9 +148,7 @@ msgstr "Vielen Dank für Ihre Bestellung [order_number] vom [order_date]."
 msgid "Default payment terms"
 msgstr "Standard Zahlungsbedingungen"
 
-#: includes/class-admin-settings.php:390
-#: includes/class-lexware-api-client.php:1060
-#: patsch9-accounting-bridge.php:395
+#: includes/class-admin-settings.php:390 includes/class-lexware-api-client.php:1060 patsch9-accounting-bridge.php:395
 msgid "Payable within 14 days without deduction."
 msgstr "Zahlbar innerhalb von 14 Tagen ohne Abzug."
 
@@ -171,9 +160,7 @@ msgstr "Standard Zahlungsziel (Tage)"
 msgid "Closing text"
 msgstr "Schlusstext"
 
-#: includes/class-admin-settings.php:409
-#: includes/class-lexware-api-client.php:392
-#: patsch9-accounting-bridge.php:397
+#: includes/class-admin-settings.php:409 includes/class-lexware-api-client.php:392 patsch9-accounting-bridge.php:397
 msgid "Thank you for your trust."
 msgstr "Vielen Dank für Ihr Vertrauen."
 
@@ -281,10 +268,7 @@ msgstr "Ja, Plugin-Einstellungen, Queue-Daten und Lexware-Verknüpfungsmetadaten
 msgid "Data is retained by default. This protects existing invoice and credit note links in case of accidental uninstallation or reinstallation."
 msgstr "Standardmäßig bleiben die Daten erhalten. Das schützt bestehende Rechnungs- und Gutschriftszuordnungen bei einer versehentlichen Deinstallation oder Neuinstallation."
 
-#: includes/class-admin-settings.php:593
-#: includes/class-admin-settings.php:608
-#: includes/class-admin-settings.php:638
-#: includes/class-invoice-reconciler.php:175
+#: includes/class-admin-settings.php:593 includes/class-admin-settings.php:608 includes/class-admin-settings.php:638 includes/class-invoice-reconciler.php:175
 msgid "Permission denied."
 msgstr "Keine Berechtigung."
 
@@ -330,8 +314,7 @@ msgstr "Die Sicherheitssperre konnte nicht freigegeben werden."
 msgid "Order"
 msgstr "Bestellung"
 
-#: includes/class-admin-settings.php:693
-#: includes/class-admin-settings.php:698
+#: includes/class-admin-settings.php:693 includes/class-admin-settings.php:698
 msgid "Action"
 msgstr "Aktion"
 
@@ -343,8 +326,7 @@ msgstr "Status"
 msgid "Attempts"
 msgstr "Versuche"
 
-#: includes/class-admin-settings.php:696
-#: includes/class-woo-lexware-integration.php:375
+#: includes/class-admin-settings.php:696 includes/class-woo-lexware-integration.php:375
 msgid "Created"
 msgstr "Erstellt"
 
@@ -388,53 +370,31 @@ msgstr "Keine Fehler"
 msgid "Download invoice"
 msgstr "Rechnung herunterladen"
 
-#: includes/class-customer-area.php:97
-#: includes/class-woo-lexware-integration.php:554
+#: includes/class-customer-area.php:97 includes/class-woo-lexware-integration.php:554
 msgid "Invalid security token"
 msgstr "Ungültiger Sicherheitsschlüssel"
 
-#: includes/class-customer-area.php:103
-#: includes/class-queue-handler.php:294
-#: includes/class-queue-handler.php:295
-#: includes/class-woo-lexware-integration.php:395
-#: includes/class-woo-lexware-integration.php:423
-#: includes/class-woo-lexware-integration.php:451
-#: includes/class-woo-lexware-integration.php:486
-#: includes/class-woo-lexware-integration.php:517
-#: includes/class-woo-lexware-integration.php:561
+#: includes/class-customer-area.php:103 includes/class-queue-handler.php:294 includes/class-queue-handler.php:295 includes/class-woo-lexware-integration.php:395 includes/class-woo-lexware-integration.php:423 includes/class-woo-lexware-integration.php:451 includes/class-woo-lexware-integration.php:486 includes/class-woo-lexware-integration.php:517 includes/class-woo-lexware-integration.php:561
 msgid "Order not found"
 msgstr "Bestellung nicht gefunden"
 
-#: includes/class-customer-area.php:109
-#: includes/class-woo-lexware-integration.php:387
-#: includes/class-woo-lexware-integration.php:415
-#: includes/class-woo-lexware-integration.php:441
-#: includes/class-woo-lexware-integration.php:478
-#: includes/class-woo-lexware-integration.php:506
-#: includes/class-woo-lexware-integration.php:549
+#: includes/class-customer-area.php:109 includes/class-woo-lexware-integration.php:387 includes/class-woo-lexware-integration.php:415 includes/class-woo-lexware-integration.php:441 includes/class-woo-lexware-integration.php:478 includes/class-woo-lexware-integration.php:506 includes/class-woo-lexware-integration.php:549
 msgid "Permission denied"
 msgstr "Keine Berechtigung"
 
-#: includes/class-customer-area.php:115
-#: includes/class-queue-handler.php:403
-#: includes/class-woo-lexware-integration.php:456
-#: includes/class-woo-lexware-integration.php:565
+#: includes/class-customer-area.php:115 includes/class-queue-handler.php:403 includes/class-woo-lexware-integration.php:456 includes/class-woo-lexware-integration.php:565
 msgid "No invoice available"
 msgstr "Keine Rechnung vorhanden"
 
-#: includes/class-customer-area.php:130
-#: includes/class-woo-lexware-integration.php:579
+#: includes/class-customer-area.php:130 includes/class-woo-lexware-integration.php:579
 msgid "Invoice document not found"
 msgstr "Rechnungsdatei nicht gefunden"
 
-#: includes/class-customer-area.php:135
-#: includes/class-woo-lexware-integration.php:584
+#: includes/class-customer-area.php:135 includes/class-woo-lexware-integration.php:584
 msgid "The invoice document could not be read"
 msgstr "Rechnungsdatei konnte nicht gelesen werden"
 
-#: includes/class-invoice-email.php:22
-#: includes/class-woo-lexware-integration.php:136
-#: includes/class-woo-lexware-integration.php:144
+#: includes/class-invoice-email.php:22 includes/class-woo-lexware-integration.php:136 includes/class-woo-lexware-integration.php:144
 msgid "Lexware invoice"
 msgstr "Lexware Rechnung"
 
@@ -473,8 +433,7 @@ msgstr "Der historische Rechnungsabgleich konnte die WooCommerce-Bestellungen ni
 msgid "The next batch of historical invoice reconciliation could not be scheduled."
 msgstr "Der nächste Batch des historischen Rechnungsabgleichs konnte nicht geplant werden."
 
-#: includes/class-invoice-reconciler.php:352
-#: includes/class-invoice-reconciler.php:385
+#: includes/class-invoice-reconciler.php:352 includes/class-invoice-reconciler.php:385
 msgid "Invalid order for Lexware reconciliation."
 msgstr "Ungültige Bestellung für den Lexware-Abgleich."
 
@@ -680,8 +639,7 @@ msgstr "Eine Position der ursprünglichen Lexware-Rechnung besitzt keinen sicher
 msgid "A Lexware credit note cannot be created for this order."
 msgstr "Für diese Bestellung kann keine Lexware-Gutschrift erzeugt werden."
 
-#: includes/class-lexware-api-client.php:563
-#: includes/class-lexware-api-client.php:753
+#: includes/class-lexware-api-client.php:563 includes/class-lexware-api-client.php:753
 msgid "Invalid Lexware invoice ID."
 msgstr "Ungültige Lexware-Rechnungs-ID."
 
@@ -741,9 +699,7 @@ msgstr "Lexware hat keine plausible XRechnung-XML-Datei geliefert."
 msgid "Lexware did not return a valid PDF document."
 msgstr "Lexware hat keine gültige PDF-Datei geliefert."
 
-#: includes/class-lexware-api-client.php:703
-#: includes/class-lexware-api-client.php:708
-#: includes/class-lexware-api-client.php:747
+#: includes/class-lexware-api-client.php:703 includes/class-lexware-api-client.php:708 includes/class-lexware-api-client.php:747
 msgid "The temporary invoice document could not be created."
 msgstr "Temporäre Rechnungsdatei konnte nicht angelegt werden."
 
@@ -765,9 +721,7 @@ msgstr "Kaution – rückzahlbare Sicherheitsleistung"
 msgid "Deposit collected in addition to the invoice total: %s. The deposit is not consideration for the rental and will be refunded unless there is damage, loss, or a cleaning charge payable under the contract."
 msgstr "Zusätzlich zur Rechnungssumme vereinnahmte Kaution: %s. Die Kaution ist keine Gegenleistung für die Miete und wird zurückgezahlt, sofern kein Schaden, Verlust oder vertraglich zu ersetzender Reinigungsaufwand vorliegt."
 
-#: includes/class-lexware-api-client.php:918
-#: includes/class-lexware-api-client.php:932
-#: includes/class-lexware-api-client.php:952
+#: includes/class-lexware-api-client.php:918 includes/class-lexware-api-client.php:932 includes/class-lexware-api-client.php:952
 msgid "flat rate"
 msgstr "Pauschal"
 
@@ -783,8 +737,7 @@ msgstr "Einlösung Wertgutschein"
 msgid "Invalid order for the Lexware invoice search."
 msgstr "Ungültige Bestellung für die Lexware-Rechnungssuche."
 
-#: includes/class-lexware-api-client.php:1174
-#: includes/class-lexware-api-client.php:1293
+#: includes/class-lexware-api-client.php:1174 includes/class-lexware-api-client.php:1293
 msgid "No valid API key configured"
 msgstr "Kein gültiger API-Key konfiguriert"
 
@@ -902,13 +855,11 @@ msgstr "Verarbeitung wurde unerwartet unterbrochen. Aus Schutz vor Doppelbelegen
 msgid "Invalid queue action."
 msgstr "Ungültige Queue-Aktion."
 
-#: includes/class-queue-handler.php:197
-#: includes/class-queue-handler.php:277
+#: includes/class-queue-handler.php:197 includes/class-queue-handler.php:277
 msgid "This Lexware write operation is locked after an ambiguous transmission state. Please check in Lexware first, then explicitly release the lock under WooCommerce > Accounting Bridge > Logs & Queue."
 msgstr "Dieser Lexware-Schreibvorgang ist nach einem unklaren Übertragungszustand gesperrt. Bitte zuerst in Lexware prüfen und die Sperre unter WooCommerce > Accounting Bridge > Logs & Queue ausdrücklich freigeben."
 
-#: includes/class-queue-handler.php:207
-#: includes/class-queue-handler.php:259
+#: includes/class-queue-handler.php:207 includes/class-queue-handler.php:259
 msgid "This Lexware action is already being processed."
 msgstr "Diese Lexware-Aktion wird bereits verarbeitet."
 
@@ -924,9 +875,7 @@ msgstr "Die Lexware-Aktion wurde parallel von einem anderen Prozess übernommen.
 msgid "No due items in the queue"
 msgstr "Keine fälligen Items in der Queue"
 
-#: includes/class-queue-handler.php:301
-#: includes/class-queue-handler.php:302
-#: includes/class-queue-handler.php:317
+#: includes/class-queue-handler.php:301 includes/class-queue-handler.php:302 includes/class-queue-handler.php:317
 msgid "Unknown queue action"
 msgstr "Unbekannte Queue-Aktion"
 
@@ -962,8 +911,7 @@ msgstr "Rechnung jetzt für diese Bestellung erstellen?"
 msgid "Creating..."
 msgstr "Wird erstellt..."
 
-#: includes/class-woo-lexware-integration.php:107
-#: includes/class-woo-lexware-integration.php:304
+#: includes/class-woo-lexware-integration.php:107 includes/class-woo-lexware-integration.php:304
 msgid "✨ Create invoice now"
 msgstr "✨ Rechnung jetzt erstellen"
 
@@ -979,8 +927,7 @@ msgstr "Rechnung wirklich stornieren?"
 msgid "Cancelling..."
 msgstr "Wird storniert..."
 
-#: includes/class-woo-lexware-integration.php:111
-#: includes/class-woo-lexware-integration.php:258
+#: includes/class-woo-lexware-integration.php:111 includes/class-woo-lexware-integration.php:258
 msgid "Cancel invoice"
 msgstr "Rechnung stornieren"
 
@@ -996,8 +943,7 @@ msgstr "Rechnung jetzt per E-Mail an den Kunden senden?"
 msgid "Sending..."
 msgstr "Wird gesendet..."
 
-#: includes/class-woo-lexware-integration.php:115
-#: includes/class-woo-lexware-integration.php:259
+#: includes/class-woo-lexware-integration.php:115 includes/class-woo-lexware-integration.php:259
 msgid "📧 Email invoice"
 msgstr "📧 Rechnung per E-Mail senden"
 
@@ -1005,8 +951,7 @@ msgstr "📧 Rechnung per E-Mail senden"
 msgid "Error sending the email"
 msgstr "Fehler beim E-Mail-Versand"
 
-#: includes/class-woo-lexware-integration.php:117
-#: includes/class-woo-lexware-integration.php:466
+#: includes/class-woo-lexware-integration.php:117 includes/class-woo-lexware-integration.php:466
 msgid "Email sent"
 msgstr "E-Mail wurde versendet"
 
@@ -1018,8 +963,7 @@ msgstr "Rechnung aktualisieren? Die bestehende finalisierte Rechnung wird in Lex
 msgid "Updating..."
 msgstr "Wird aktualisiert..."
 
-#: includes/class-woo-lexware-integration.php:120
-#: includes/class-woo-lexware-integration.php:260
+#: includes/class-woo-lexware-integration.php:120 includes/class-woo-lexware-integration.php:260
 msgid "🔄 Update invoice"
 msgstr "🔄 Rechnung aktualisieren"
 
@@ -1041,8 +985,7 @@ msgstr ""
 msgid "Removing..."
 msgstr "Wird gelöscht..."
 
-#: includes/class-woo-lexware-integration.php:126
-#: includes/class-woo-lexware-integration.php:263
+#: includes/class-woo-lexware-integration.php:126 includes/class-woo-lexware-integration.php:263
 msgid "🔗 Remove link"
 msgstr "🔗 Verknüpfung löschen"
 
@@ -1060,8 +1003,7 @@ msgstr "Rechnungsdaten manuell hinterlegt: ID %1$s, Nummer %2$s"
 msgid "Manual Lexware link not saved: Please provide a valid Lexware UUID and a complete invoice number."
 msgstr "Manuelle Lexware-Verknüpfung nicht gespeichert: Bitte eine gültige Lexware-UUID und Rechnungsnummer vollständig angeben."
 
-#: includes/class-woo-lexware-integration.php:236
-#: includes/class-woo-lexware-integration.php:286
+#: includes/class-woo-lexware-integration.php:236 includes/class-woo-lexware-integration.php:286
 msgid "Invoice number:"
 msgstr "Rechnungsnummer:"
 
@@ -1081,8 +1023,7 @@ msgstr "(Automatisch aus Lexware ermittelt)"
 msgid "Status:"
 msgstr "Status:"
 
-#: includes/class-woo-lexware-integration.php:245
-#: includes/class-woo-lexware-integration.php:373
+#: includes/class-woo-lexware-integration.php:245 includes/class-woo-lexware-integration.php:373
 msgid "Cancelled"
 msgstr "Storniert"
 
@@ -1138,12 +1079,7 @@ msgstr "Lexware"
 msgid "None"
 msgstr "Keine"
 
-#: includes/class-woo-lexware-integration.php:390
-#: includes/class-woo-lexware-integration.php:418
-#: includes/class-woo-lexware-integration.php:444
-#: includes/class-woo-lexware-integration.php:481
-#: includes/class-woo-lexware-integration.php:509
-#: includes/class-woo-lexware-integration.php:557
+#: includes/class-woo-lexware-integration.php:390 includes/class-woo-lexware-integration.php:418 includes/class-woo-lexware-integration.php:444 includes/class-woo-lexware-integration.php:481 includes/class-woo-lexware-integration.php:509 includes/class-woo-lexware-integration.php:557
 msgid "Too many requests. Please wait."
 msgstr "Zu viele Anfragen. Bitte warten."
 
@@ -1216,14 +1152,12 @@ msgid "requires WooCommerce 10.9.4 or later. Please install and activate WooComm
 msgstr "benötigt WooCommerce 10.9.4 oder höher. Bitte installieren und aktivieren Sie WooCommerce."
 
 #. translators: %s: Customer's first name.
-#: templates/emails/customer-invoice.php:15
-#: templates/emails/plain/customer-invoice.php:13
+#: templates/emails/customer-invoice.php:15 templates/emails/plain/customer-invoice.php:13
 #, php-format
 msgid "Hello %s,"
 msgstr "Hallo %s,"
 
-#: templates/emails/customer-invoice.php:18
-#: templates/emails/plain/customer-invoice.php:17
+#: templates/emails/customer-invoice.php:18 templates/emails/plain/customer-invoice.php:17
 msgid "Thank you for your order. Your invoice document is attached (PDF or XML for XRechnung)."
 msgstr "vielen Dank für Ihre Bestellung. Im Anhang finden Sie Ihre Rechnungsdatei (PDF bzw. bei XRechnung XML)."
 
@@ -1249,11 +1183,33 @@ msgstr "Alle Zahlungsarten"
 msgid "Selected payment methods only"
 msgstr "Nur ausgewählte Zahlungsarten"
 
-msgid ""
-"Applies to automatic and manual invoice creation, including queued jobs. No "
-"selection means no new invoices. Credit notes for existing invoices remain "
-"available."
-msgstr ""
-"Gilt für automatische und manuelle Belegerstellung sowie wartende Aufträge. "
-"Ohne Auswahl werden keine neuen Rechnungen erstellt. Gutschriften zu "
-"vorhandenen Rechnungen bleiben möglich."
+msgid "Applies to automatic and manual invoice creation, including queued jobs. No selection means no new invoices. Credit notes for existing invoices remain available."
+msgstr "Gilt für automatische und manuelle Belegerstellung sowie wartende Aufträge. Ohne Auswahl werden keine neuen Rechnungen erstellt. Gutschriften zu vorhandenen Rechnungen bleiben möglich."
+
+#: includes/class-admin-settings.php:343
+msgid "Invoice after confirmed payment"
+msgstr "Rechnung nach bestätigtem Zahlungseingang"
+
+#: includes/class-admin-settings.php:344
+msgid "Pay on pickup only"
+msgstr "Nur bei Zahlung vor Ort"
+
+#: includes/class-admin-settings.php:344
+msgid "All allowed payment methods"
+msgstr "Alle zugelassenen Zahlungsarten"
+
+#: includes/class-admin-settings.php:344
+msgid "Use order statuses only"
+msgstr "Nur Bestellstatus verwenden"
+
+#: includes/class-admin-settings.php:347
+msgid "Pickup orders use Ready for pickup and Collected. The payment trigger respects the payment-method selection and never creates a second invoice."
+msgstr "Abholbestellungen verwenden Bereit zur Abholung und Abgeholt. Der Zahlungstrigger beachtet die Zahlungsarten-Auswahl und erstellt keine zweite Rechnung."
+
+#: includes/class-secrets.php:30 includes/class-secrets.php:42
+msgid "Secure key storage is unavailable. Configure the API key in wp-config.php."
+msgstr "Sichere Schlüsselspeicherung ist nicht verfügbar. Den API-Schlüssel in wp-config.php hinterlegen."
+
+#: includes/class-secrets.php:62
+msgid "The saved API key needs attention. Check encryption support and re-enter the key after changing WordPress salts, or configure it in wp-config.php."
+msgstr "Der gespeicherte API-Schlüssel muss geprüft werden. Verschlüsselungsunterstützung prüfen und nach Änderung der WordPress-Salts den Schlüssel erneut eingeben oder in wp-config.php hinterlegen."

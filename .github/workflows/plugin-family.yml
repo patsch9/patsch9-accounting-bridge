@@ -1,0 +1,79 @@
+name: Plugin family
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '43 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: plugin-family-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  integration:
+    name: Four plugins / ${{ matrix.storage }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        storage: [cpt, hpos]
+    services:
+      database:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: wordpress
+          MARIADB_DATABASE: wordpress
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: patsch9/patsch9-rental-engine
+          ref: ${{ github.event_name == 'schedule' && 'main' || 'e44eaa84694dd68c979e2e34d5a2c4b015c07ea5' }}
+          path: .family/patsch9-rental-engine
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: patsch9/patsch9-foodsettings
+          ref: ${{ github.event_name == 'schedule' && 'main' || 'dab741fb8024b2bd156c8b16e0c7ccde665b56c3' }}
+          path: .family/patsch9-foodsettings
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: patsch9/patsch9-orderdate
+          ref: ${{ github.event_name == 'schedule' && 'main' || 'c987445278039e202d0a88fa36933f464bc0f179' }}
+          path: .family/patsch9-orderdate
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: mysqli, mbstring, openssl
+          tools: wp-cli:2.12.0
+          coverage: none
+      - name: Verify pinned WP-CLI (checksum-verified fallback)
+        run: bash tools/ensure-wp-cli.sh
+      - name: Exercise missing-tool fallback against the pinned release
+        if: matrix.storage == 'cpt'
+        run: |
+          shim_dir="$(mktemp -d "$RUNNER_TEMP/p9-missing-cli.XXXXXX")"
+          printf '#!/usr/bin/env bash\nexit 127\n' > "$shim_dir/wp"
+          chmod +x "$shim_dir/wp"
+          PATH="$shim_dir:$PATH" bash tools/ensure-wp-cli.sh
+      - name: Shared checkout, payment, invoice and reservation regressions
+        env:
+          P9_RUN_INTEGRATION_TESTS: '1'
+          P9_WP_VERSION: '7.1.5'
+          P9_WC_VERSION: '11.3.1'
+          P9_STORAGE: ${{ matrix.storage }}
+          P9_FAMILY_ROOT: ${{ github.workspace }}/.family
+        run: |
+          mkdir -p .compatibility/patsch9-accounting-bridge
+          rsync -a --exclude-from=.distignore ./ .compatibility/patsch9-accounting-bridge/
+          bash tools/ci-integration.sh "$PWD/.compatibility/patsch9-accounting-bridge"

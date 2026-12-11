@@ -55,7 +55,8 @@ def main():
     if args.mo:
         with args.mo.open("rb") as stream:
             rebuilt = gettext.GNUTranslations(stream)
-        assert german._catalog == rebuilt._catalog, "Recompile MO: binary catalog is stale"
+        assert {k: v for k, v in german._catalog.items() if k != ""} == {k: v for k, v in rebuilt._catalog.items() if k != ""}, "Recompile MO: binary translations are stale"
+        assert german.info() == rebuilt.info(), "Recompile MO: catalogue metadata differs"
     for (context, original), entry in po.items():
         if "msgid_plural" in entry:
             for index, source in enumerate((original, entry["msgid_plural"])):

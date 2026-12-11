@@ -3,7 +3,7 @@
  * Plugin Name: Patsch9 Accounting Bridge for WooCommerce
  * Plugin URI: https://github.com/patsch9/patsch9-accounting-bridge
  * Description: Automatic Lexware Office invoices from WooCommerce orders with synchronization and customer account integration.
- * Version: 2026.11.1-beta1
+ * Version: 2026.12.1
  * Author: Patrick Schmidt
  * Author URI: https://github.com/patsch9
  * License: GPLv2 or later
@@ -13,7 +13,7 @@
  * Requires at least: 6.9
  * Requires PHP: 8.2
  * WC requires at least: 10.9.4
- * WC tested up to: 11.2
+ * WC tested up to: 11.3.1
  * Requires Plugins: woocommerce
  */
 /*
@@ -26,13 +26,15 @@ if (!defined('ABSPATH')) {
 }
 
 // Plugin-Konstanten definieren
-define('PATSACBR_VERSION', '2026.11.1-beta1');
+define('PATSACBR_VERSION', '2026.12.1');
 define('PATSACBR_DB_VERSION', '1.4.1');
 define('PATSACBR_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('PATSACBR_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('PATSACBR_PLUGIN_BASENAME', plugin_basename(__FILE__));
 
 require_once PATSACBR_PLUGIN_DIR . 'includes/class-legacy-migration.php';
+require_once PATSACBR_PLUGIN_DIR . 'includes/class-secrets.php';
+add_action( 'init', static function () { PATSACBR_Secrets::migrate( 'patsacbr_api_key' ); }, 1 );
 
 /**
  * Hauptklasse des Plugins
@@ -85,6 +87,7 @@ class PATSACBR_Connector {
                 __FILE__,
                 true
             );
+            \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
         }
     }
 

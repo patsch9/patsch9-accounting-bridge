@@ -17,7 +17,7 @@ class PATSACBR_API_Client {
     public function __construct() {
         $key = defined('PATSACBR_LEXWARE_API_KEY') && is_scalar(PATSACBR_LEXWARE_API_KEY)
             ? trim((string) PATSACBR_LEXWARE_API_KEY)
-            : (string) get_option('patsacbr_api_key', '');
+            : (class_exists('PATSACBR_Secrets') ? PATSACBR_Secrets::read('patsacbr_api_key') : (string) get_option('patsacbr_api_key', ''));
         $this->api_key = class_exists('PATSACBR_Security') ? PATSACBR_Security::sanitize_api_key($key) : sanitize_text_field($key);
     }
     private function is_valid_uuid($value) {
@@ -1356,33 +1356,20 @@ public function find_invoice_by_order($order, $cutoff_timestamp = 0) {
             $args['body'] = $encoded;
         }
 
-        $retry_count = 0;
-        do {
-            $response = wp_safe_remote_request($url, $args);
-            if (is_wp_error($response)) {
-                $retryable = 'POST' !== $method;
-                $this->log_error(__('API transport error', 'patsch9-accounting-bridge'), $response->get_error_message(), array('endpoint' => $endpoint, 'method' => $method));
-                $transport_message = __('The connection to the Lexware API failed.', 'patsch9-accounting-bridge');
-                if ('POST' === $method) {
-                    $transport_message .= ' ' . __('The write operation will not be retried automatically because it may already have completed on the server. Please check in Lexware.', 'patsch9-accounting-bridge');
-                }
-                return new WP_Error(
-                    'patsacbr_api_transport',
-                    $transport_message,
-                    array('retryable' => $retryable, 'ambiguous_write' => ('POST' === $method))
-                );
+        $response = wp_safe_remote_request($url, $args);
+        if (is_wp_error($response)) {
+            $retryable = 'POST' !== $method;
+            $this->log_error(__('API transport error', 'patsch9-accounting-bridge'), $response->get_error_message(), array('endpoint' => $endpoint, 'method' => $method));
+            $transport_message = __('The connection to the Lexware API failed.', 'patsch9-accounting-bridge');
+            if ('POST' === $method) {
+                $transport_message .= ' ' . __('The write operation will not be retried automatically because it may already have completed on the server. Please check in Lexware.', 'patsch9-accounting-bridge');
             }
-            $status = (int) wp_remote_retrieve_response_code($response);
-            if (429 === $status && $retry_count < self::MAX_RETRIES) {
-                $retry_after = (int) wp_remote_retrieve_header($response, 'retry-after');
-                $wait = $retry_after > 0 && $retry_after <= 30 ? $retry_after : min(8, 2 ** $retry_count);
-                sleep(max(1, $wait));
-                $retry_count++;
-                continue;
-            }
-            break;
-        } while (true);
-
+            return new WP_Error(
+                'patsacbr_api_transport',
+                $transport_message,
+                array('retryable' => $retryable, 'ambiguous_write' => ('POST' === $method))
+            );
+        }
         $status = (int) wp_remote_retrieve_response_code($response);
         $body   = (string) wp_remote_retrieve_body($response);
         if ('yes' === get_option('patsacbr_enable_logging', 'no')) {
@@ -1405,7 +1392,14 @@ public function find_invoice_by_order($order, $cutoff_timestamp = 0) {
                 $message .= ' ' . __('The write operation will not be retried automatically because Lexware may already have processed it despite the error. Please check in Lexware before sending again.', 'patsch9-accounting-bridge');
             }
             $this->log_error(__('API error', 'patsch9-accounting-bridge'), $message, array('status' => $status, 'endpoint' => $endpoint, 'method' => $method));
-            return new WP_Error('patsacbr_api_http', $message, array('status' => $status, 'retryable' => $retryable, 'ambiguous_write' => ('POST' === $method && $status >= 500)));
+            // Retry-After may be seconds or an HTTP date. Return immediately; the queue owns scheduling.
+            $retry_after = 0;
+            if (429 === $status) {
+                $header = trim((string) wp_remote_retrieve_header($response, 'retry-after'));
+                $retry_after = ctype_digit($header) ? (int) $header : max(0, (int) strtotime($header) - time());
+                $retry_after = max(1, min(DAY_IN_SECONDS, $retry_after ?: 30));
+            }
+            return new WP_Error('patsacbr_api_http', $message, array('status' => $status, 'retryable' => $retryable, 'retry_after' => $retry_after, 'ambiguous_write' => ('POST' === $method && $status >= 500)));
         }
         if ($raw_response) {
             return $body;

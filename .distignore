@@ -25,3 +25,10 @@
 /dist/
 /.release-build/
 *.zip
+
+/tools/
+
+/.compatibility/
+
+/REVIEW-IMPLEMENTATION-2026-12-01.md
+/.family/

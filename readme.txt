@@ -4,7 +4,7 @@ Tags: woocommerce, lexware, invoices, accounting, api
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 2026.11.1-beta1
+Stable tag: 2026.12.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,11 @@ Not by default. Full data cleanup on uninstall must be explicitly enabled in the
 English is the source language. A complete German (de_DE) translation is bundled, including customer emails and invoice text defaults for new installations. Existing custom invoice texts and saved email settings are preserved. Additional translations can be contributed at https://translate.wordpress.org/projects/wp-plugins/patsch9-accounting-bridge/.
 
 == Changelog ==
+
+= 2026.12.1 =
+* Stability and security fixes for reservation, pickup and invoice workflows.
+* Encrypted storage for API keys; existing wp-config.php constants remain supported.
+* Expanded PHP compatibility, scheduled version profiles and integration checks of release packages.
 
 = 2026.11.1 =
 * Allow invoice creation to be limited to selected WooCommerce payment methods across automatic, manual, queued and replacement flows.
